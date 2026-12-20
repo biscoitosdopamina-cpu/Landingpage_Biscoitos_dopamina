@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <div class="lp">
@@ -50,9 +50,9 @@
       </div>
     </div>
     <div class="hero-pics" aria-hidden="false">
-      <figure class="pol pol-a"><i class="tape"></i><img src="img/premium-01.jpg" width="400" height="400" decoding="async" fetchpriority="high" alt="Biscoitos cor-de-rosa com o texto Bela Forma"><figcaption>Premium</figcaption></figure>
-      <figure class="pol pol-b"><i class="tape"></i><img src="img/pro-01.jpg" width="400" height="400" decoding="async" alt="Biscoito de casamento com iniciais e alianças douradas"><figcaption>Pro</figcaption></figure>
-      <figure class="pol pol-c"><i class="tape"></i><img src="img/plus-01.jpg" width="400" height="400" decoding="async" alt="Biscoito Boy or Girl para chá revelação"><figcaption>Plus</figcaption></figure>
+      <figure class="pol pol-a"><i class="tape"></i><img src="img/premium-01.jpg" decoding="async" style="height:auto;aspect-ratio:1/1;object-fit:cover" fetchpriority="high" alt="Biscoitos cor-de-rosa com o texto Bela Forma"><figcaption>Premium</figcaption></figure>
+      <figure class="pol pol-b"><i class="tape"></i><img src="img/pro-01.jpg" decoding="async" style="height:auto;aspect-ratio:1/1;object-fit:cover" alt="Biscoito de casamento com iniciais e alianças douradas"><figcaption>Pro</figcaption></figure>
+      <figure class="pol pol-c"><i class="tape"></i><img src="img/plus-01.jpg" decoding="async" style="height:auto;aspect-ratio:1/1;object-fit:cover" alt="Biscoito Boy or Girl para chá revelação"><figcaption>Plus</figcaption></figure>
     </div>
   </div>
 </section>
@@ -126,20 +126,18 @@
       </div>
     </div>
     <form class="form" id="form" novalidate>
-      <div class="row">
-        <div class="field f-model"><label for="f-modelo">Modelo</label><select id="f-modelo"></select></div>
-        <div class="field f-qty"><label for="f-qtd">Quantidade</label><input id="f-qtd" type="number" min="6" step="1" value="12" inputmode="numeric"></div>
-        <div class="field f-date"><label for="f-data">Data do levantamento</label><input id="f-data" type="date"></div>
-      </div>
-      <div class="field"><label for="f-texto">Texto da personalização</label><textarea id="f-texto" rows="3" placeholder="Ex.: B &amp; D 16.07"></textarea></div>
-      <label class="check"><input type="checkbox" id="f-diff"> Nomes diferentes em cada biscoito</label>
-      <p class="alert" id="f-alert" role="alert" hidden>A encomenda mínima é de 6 unidades.</p>
+      <div class="items-head"><span class="items-title">Modelos do pedido</span><span class="items-count" id="items-count">1 de 3</span></div>
+      <div class="items" id="items"></div>
+      <button type="button" class="add-item" id="add-item">+ Adicionar outro modelo</button>
+      <div class="field"><label for="f-data">Data do levantamento</label><input id="f-data" type="date"></div>
+      <p class="alert" id="f-alert" role="alert" hidden>Cada modelo precisa de pelo menos 6 unidades.</p>
       <div class="total">
         <div><div class="t-lbl">Valor estimado</div><div class="t-val"><span id="t-val">12.000</span> Kz</div><div class="t-sub" id="t-sub">12 × 1.000 Kz</div></div>
         <a class="btn btn-dark btn-lg" id="wa" href="https://wa.me/244935988330" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Enviar pelo WhatsApp</a>
       </div>
-      <p class="fine">O valor é indicativo. A Biscoitos Dopamina confirma o preço final e a disponibilidade da data.</p>
+      <p class="fine">Pode juntar até 3 modelos no mesmo pedido, com mínimo de 6 unidades cada. O valor é indicativo: a Biscoitos Dopamina confirma o preço final e a disponibilidade da data.</p>
     </form>
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   </div>
 </section>
 </main>
@@ -169,6 +167,6 @@
   </div>
 </div>
 
-<script src="app.js"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
