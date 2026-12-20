@@ -148,5 +148,19 @@
     if ((parseInt(qtyIn.value, 10) || 0) < 6) { e.preventDefault(); alertBox.hidden = false; qtyIn.focus(); }
   });
   document.getElementById('form').addEventListener('submit', function (e) { e.preventDefault(); });
+    /* ---------- Barra fixa no telemóvel ---------- */
+  var mbar = document.getElementById('mbar');
+  if ('IntersectionObserver' in window && mbar) {
+    var vis = { topo: true, pedido: false };
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { vis[en.target.id] = en.isIntersecting; });
+      var show = !vis.topo && !vis.pedido;
+      mbar.classList.toggle('on', show);
+      mbar.setAttribute('aria-hidden', show ? 'false' : 'true');
+      Array.prototype.forEach.call(mbar.querySelectorAll('a'), function (a) { a.tabIndex = show ? 0 : -1; });
+    }, { threshold: 0.05 });
+    io.observe(document.getElementById('topo'));
+    io.observe(document.getElementById('pedido'));
+  }
   update();
 })();
