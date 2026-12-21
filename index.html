@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
 <title>Biscoitos Dopamina — Uma dose de alegria</title>
 <meta name="description" content="Biscoitos decorados à mão e personalizados com nomes, iniciais, datas e mensagens. Levantamento no Zango 1, Icolo e Bengo. Encomendas pelo WhatsApp.">
 <meta property="og:title" content="Biscoitos Dopamina — Uma dose de alegria">
@@ -13,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <div class="lp">
@@ -22,11 +25,10 @@
   <div class="wrap nav-in">
     <a href="#topo" class="brand"><img src="img/logo.png" alt="Biscoitos Dopamina" width="56" height="56"><span>Biscoitos Dopamina</span></a>
     <nav aria-label="Principal">
-      <a href="#colecoes" class="hide-sm">Coleções</a>
-      <a href="#galeria" class="hide-sm">Modelos</a>
+      <a href="#colecoes" class="hide-sm">Personalizados</a>
+      <a href="#pacotes" class="hide-sm">Não personalizados</a>
       <a href="#noivas" class="hide-sm">Noivas</a>
-      <a href="#pacotes" class="hide-sm">Pacotes</a>
-            <a href="#como" class="hide-sm">Como encomendar</a>
+      <a href="#como" class="hide-sm">Como encomendar</a>
       <a class="btn btn-yellow" href="#pedido">Fazer pedido</a>
     </nav>
   </div>
@@ -36,11 +38,11 @@
 <section id="topo" class="hero">
   <div class="wrap hero-in">
     <div class="hero-text">
-      <p class="eyebrow eyebrow-yellow">Biscoitos personalizados · Zango 1, Icolo e Bengo</p>
+      <p class="eyebrow eyebrow-yellow">Biscoitos Dopamina · Zango 1, Icolo e Bengo</p>
       <h1>Uma dose de alegria</h1>
       <div class="hero-ctas">
         <a class="btn btn-yellow btn-lg" href="#pedido">Fazer pedido</a>
-        <a class="btn btn-ghost btn-lg" href="#galeria">Ver os modelos</a>
+        <a class="btn btn-ghost btn-lg" href="#menus">Ver os menus</a>
       </div>
       <div class="facts">
         <div><b>6 un.</b><span>encomenda mínima</span></div>
@@ -56,9 +58,35 @@
   </div>
 </section>
 
+<section id="menus" class="sec menus">
+  <div class="wrap">
+    <p class="eyebrow">Os nossos menus</p>
+    <h2 class="dirt">Escolha o seu menu</h2>
+    <div class="menu-cards">
+      <a class="menu-card mc-1" href="#colecoes">
+        <span class="mc-num">1</span>
+        <span class="mc-title">Biscoitos personalizados</span>
+        <span class="mc-desc">Com nomes, iniciais, datas e mensagens. Mínimo de 6 unidades.</span>
+        <span class="mc-list"><b>Dopamina Premium</b> · 600 Kz/un.</span>
+        <span class="mc-list"><b>Dopamina Plus</b> · 1.000 Kz/un.</span>
+        <span class="mc-list"><b>Dopamina Pro</b> · 1.250 Kz/un.</span>
+        <span class="mc-go">Ver personalizados →</span>
+      </a>
+      <a class="menu-card mc-2" href="#pacotes">
+        <span class="mc-num">2</span>
+        <span class="mc-title">Biscoitos não personalizados</span>
+        <span class="mc-desc">Pacotes simples, prontos, num só sabor.</span>
+        <span class="mc-list"><b>Dopamina Simples</b> · 10 bolachas · 1.000–1.500 Kz</span>
+        <span class="mc-list"><b>Dopamina Máxi</b> · 16 bolachas · 2.000 Kz</span>
+        <span class="mc-go">Ver pacotes simples →</span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section id="colecoes" class="sec">
   <div class="wrap">
-    <p class="eyebrow">As coleções</p>
+    <p class="eyebrow">Menu 1 · Biscoitos personalizados</p>
     <h2 class="dirt">Escolha a sua dose</h2>
     <p class="lead">Três coleções, todas personalizadas. Os preços são por unidade e a encomenda mínima é de 6 biscoitos.</p>
     <div class="lines" id="lines"></div>
@@ -75,25 +103,6 @@
   </div>
 </section>
 
-<section id="noivas" class="sec noivas">
-  <div class="wrap">
-    <p class="eyebrow">Álbum especial</p>
-    <h2 class="dirt">Noivas</h2>
-    <p class="lead">Biscoitos para noivas e ocasiões matrimoniais. Novas fotografias em breve.</p>
-    <div class="album" id="album"></div>
-    <a class="btn btn-dark" id="noivas-wa" href="https://wa.me/244935988330" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Pedir orçamento para casamento</a>
-  </div>
-</section>
-
-<section id="pacotes" class="sec pacotes">
-  <div class="wrap">
-    <p class="eyebrow">Sem personalização</p>
-    <h2 class="dirt">Pacotes simples</h2>
-    <p class="lead">Pacotes prontos, sem personalização. Escolha os sabores e as quantidades aqui; seguem juntos no pedido.</p>
-    <div class="packs" id="packs"></div>
-  </div>
-</section>
-
 <section id="personalizar" class="sec dark">
   <div class="wrap">
     <p class="eyebrow eyebrow-yellow">Regras para personalizar</p>
@@ -106,6 +115,32 @@
       <div class="rule"><span class="n">4</span><span class="t">Um nome + idade</span><span class="ex">DOPAMINA 2 ANOS</span></div>
       <div class="rule rule-y"><span class="n">5</span><span class="t">Nomes diferentes</span><span class="d">Acima de 20 unidades, taxa adicional de 200 Kz por unidade.</span></div>
     </div>
+  </div>
+</section>
+
+<section id="pacotes" class="sec pacotes">
+  <div class="wrap">
+    <p class="eyebrow">Menu 2 · Biscoitos não personalizados</p>
+    <h2 class="dirt">Pacotes simples</h2>
+    <p class="lead">Pacotes prontos, sem personalização. Escolha <strong>um sabor</strong> e quantos pacotes quer; segue junto no pedido.</p>
+    <div class="packs" id="packs" role="radiogroup" aria-label="Sabor do pacote"></div>
+    <div class="pack-pick" id="pack-pick" hidden>
+      <img id="pp-img" alt="" src="img/logo.png">
+      <div class="pp-info"><span class="pp-lbl">Sabor escolhido</span><b id="pp-name"></b><span id="pp-price"></span></div>
+      <div class="stepper" aria-label="Quantidade de pacotes"><button type="button" id="pp-minus" aria-label="Menos um pacote">−</button><output id="pp-qty" aria-live="polite">1</output><button type="button" id="pp-plus" aria-label="Mais um pacote">+</button></div>
+      <button type="button" class="pp-del" id="pp-del">Remover</button>
+      <a class="btn btn-dark pp-go" href="#pedido">Ir para o pedido</a>
+    </div>
+  </div>
+</section>
+
+<section id="noivas" class="sec noivas">
+  <div class="wrap">
+    <p class="eyebrow">Álbum especial</p>
+    <h2 class="dirt">Noivas</h2>
+    <p class="lead">Biscoitos para noivas e ocasiões matrimoniais. Novas fotografias em breve.</p>
+    <div class="album" id="album"></div>
+    <a class="btn btn-dark" id="noivas-wa" href="https://wa.me/244935988330" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Pedir orçamento para casamento</a>
   </div>
 </section>
 
@@ -128,7 +163,7 @@
         <li><strong>20 dias de conservação.</strong> Basta guardá-los em local seco.</li>
         <li><strong>Não fazemos entregas.</strong> O levantamento é feito no <strong>Zango 1, Icolo e Bengo</strong> (não em Luanda).</li>
       </ul>
-      <a class="btn btn-dark map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Zango+1%2C+Icolo+e+Bengo%2C+Angola" target="_blank" rel="noopener" data-maps><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Como chegar (Google Maps)</a>
+      <a class="btn btn-dark map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Zango+1%2C+Icolo+e+Bengo%2C+Angola" target="_blank" rel="noopener noreferrer" data-maps><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Como chegar (Google Maps)</a>
     </div>
   </div>
 </section>
@@ -139,14 +174,17 @@
       <h2 class="dirt big">Fazer pedido</h2>
       <p class="lead dark-text">Preencha o pedido e envie-o pelo WhatsApp. A mensagem já segue com tudo o que precisamos para confirmar.</p>
       <div class="contacts">
-        <a href="https://wa.me/244935988330" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>(+244) 935 988 330</a>
-        <a href="https://www.instagram.com/biscoitos_dopamina/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4z"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>@biscoitos_dopamina</a>
-        <a href="https://www.google.com/maps/search/?api=1&amp;query=Zango+1%2C+Icolo+e+Bengo%2C+Angola" target="_blank" rel="noopener" data-maps><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Zango 1, Icolo e Bengo · ver no mapa</a>
+        <a href="https://wa.me/244935988330" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>(+244) 935 988 330</a>
+        <a href="https://www.instagram.com/biscoitos_dopamina/" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.4A4 4 0 1 1 12.6 8 4 4 0 0 1 16 11.4z"/><line x1="17.5" y1="6.5" x2="17.5" y2="6.5"/></svg>@biscoitos_dopamina</a>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Zango+1%2C+Icolo+e+Bengo%2C+Angola" target="_blank" rel="noopener noreferrer" data-maps><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Zango 1, Icolo e Bengo · ver no mapa</a>
       </div>
     </div>
     <form class="form" id="form" novalidate>
-      <div class="field"><label for="f-nome">O seu nome</label><input id="f-nome" type="text" autocomplete="name" placeholder="Nome e apelido"></div>
-      <div class="items-head"><span class="items-title">Modelos do pedido</span><span class="items-count" id="items-count">1 de 3</span></div>
+      <div class="row2">
+        <div class="field"><label for="f-nome">O seu nome</label><input id="f-nome" type="text" autocomplete="name" maxlength="60" placeholder="Nome e apelido"></div>
+        <div class="field"><label for="f-tel">Telefone</label><input id="f-tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="17" placeholder="9XX XXX XXX"></div>
+      </div>
+      <div class="items-head"><span class="items-title">Biscoitos personalizados</span><span class="items-count" id="items-count">1 de 3</span></div>
       <div class="items" id="items"></div>
       <button type="button" class="add-item" id="add-item">+ Adicionar outro modelo</button>
       <div class="packs-sum" id="packs-sum"></div>
@@ -154,9 +192,9 @@
       <p class="alert" id="f-alert" role="alert" hidden></p>
       <div class="total">
         <div><div class="t-lbl">Valor estimado</div><div class="t-val"><span id="t-val">12.000</span> Kz</div><div class="t-sub" id="t-sub">12 × 1.000 Kz</div></div>
-        <a class="btn btn-dark btn-lg" id="wa" href="https://wa.me/244935988330" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Enviar pelo WhatsApp</a>
+        <a class="btn btn-dark btn-lg" id="wa" href="https://wa.me/244935988330" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Enviar pelo WhatsApp</a>
       </div>
-      <p class="fine">Pode juntar até 3 modelos personalizados (mínimo de 6 unidades cada) e pacotes simples no mesmo pedido. Levantamento no Zango 1, Icolo e Bengo. O valor é indicativo: a Biscoitos Dopamina confirma o preço final e a disponibilidade da data.</p>
+      <p class="fine">Pode juntar até 3 modelos personalizados (mínimo de 6 unidades cada) e um sabor de pacote simples no mesmo pedido. Levantamento no Zango 1, Icolo e Bengo. O valor é indicativo: a Biscoitos Dopamina confirma o preço final e a disponibilidade da data.</p>
     </form>
     <datalist id="cores"><option value="Como na foto"><option value="Branco"><option value="Rosa"><option value="Azul"><option value="Azul-bebé"><option value="Lilás"><option value="Vermelho"><option value="Verde"><option value="Amarelo"><option value="Laranja"><option value="Dourado"><option value="Prateado"><option value="Preto"></datalist>
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -168,15 +206,15 @@
   <div class="wrap foot-in">
     <div class="brand-f"><img src="img/logo.png" alt="Biscoitos Dopamina" width="72" height="72"><div><b>Biscoitos Dopamina</b><span>Uma dose de alegria</span></div></div>
     <div class="foot-links">
-      <a href="https://www.instagram.com/biscoitos_dopamina/" target="_blank" rel="noopener">@biscoitos_dopamina</a>
-      <a href="https://wa.me/244935988330" target="_blank" rel="noopener">(+244) 935 988 330</a>
-      <a href="https://www.google.com/maps/search/?api=1&amp;query=Zango+1%2C+Icolo+e+Bengo%2C+Angola" target="_blank" rel="noopener" data-maps>Zango 1, Icolo e Bengo</a>
+      <a href="https://www.instagram.com/biscoitos_dopamina/" target="_blank" rel="noopener noreferrer">@biscoitos_dopamina</a>
+      <a href="https://wa.me/244935988330" target="_blank" rel="noopener noreferrer">(+244) 935 988 330</a>
+      <a href="https://www.google.com/maps/search/?api=1&amp;query=Zango+1%2C+Icolo+e+Bengo%2C+Angola" target="_blank" rel="noopener noreferrer" data-maps>Zango 1, Icolo e Bengo</a>
     </div>
   </div>
 </footer>
 </div>
 
-<div class="mbar" id="mbar" aria-hidden="true"><a class="btn btn-yellow" href="#pedido" tabindex="-1">Fazer pedido</a><a class="mbar-wa" href="https://wa.me/244935988330" target="_blank" rel="noopener" tabindex="-1" aria-label="Falar pelo WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></a></div>
+<div class="mbar" id="mbar" aria-hidden="true"><a class="btn btn-yellow" href="#pedido" tabindex="-1">Fazer pedido</a><a class="mbar-wa" href="https://wa.me/244935988330" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="Falar pelo WhatsApp"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></a></div>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ov-title" hidden>
   <button type="button" class="ov-back" tabindex="-1" aria-label="Fechar pasta" data-close></button>
@@ -189,6 +227,6 @@
   </div>
 </div>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

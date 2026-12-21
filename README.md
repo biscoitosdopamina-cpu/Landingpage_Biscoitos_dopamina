@@ -16,5 +16,13 @@ Edite o objeto `DATA` no início de `app.js` e as fotos em `img/` (nomes `premiu
 ## Conteúdos a atualizar
 - **Fotos novas dos modelos:** substituir os ficheiros em `img/` mantendo os nomes (`premium-01.jpg`, `plus-07.jpg`, `pro-12.jpg`…).
 - **Álbum Noivas:** lista `NOIVAS` no início de `app.js` (cada foto: `{ src: 'img/noivas-01.jpg', label: '…' }`).
-- **Pacotes simples:** lista `PACKS` no início de `app.js` (grupos, preços e sabores).
+- **Pacotes simples:** lista `PACKS` no início de `app.js` (grupos, sabores, preços e fotos `img/sabor-*.jpg`). O cliente escolhe um só sabor por pedido.
 - **Localização:** os 3 links com `data-maps` em `index.html` usam uma pesquisa por "Zango 1, Icolo e Bengo". Com as coordenadas, trocar por `https://www.google.com/maps/search/?api=1&query=LAT,LONG`.
+
+## Segurança
+- Site 100% estático: não há servidor, base de dados nem palavras-passe para atacar. Nada do que o cliente escreve é guardado ou enviado para lado nenhum; o site apenas abre o WhatsApp com a mensagem já preenchida.
+- `Content-Security-Policy` em `index.html`: só corre o `app.js` deste site; só carrega fontes do Google Fonts e imagens do próprio site; sem formulários externos, iframes nem ligações de rede.
+- Todos os campos são limpos antes de entrar na mensagem: sem etiquetas HTML, código, ligações (http, www, .com…) nem caracteres especiais; com tamanho máximo. O telefone tem de ser angolano (9 dígitos a começar por 9) e as quantidades estão limitadas.
+- Nenhum texto do cliente é inserido no HTML da página (só como texto simples).
+- A página recusa ser aberta dentro de outro site.
+- **Conta GitHub:** manter a verificação em dois passos (2FA) ativa; é a única forma de alterar o site.

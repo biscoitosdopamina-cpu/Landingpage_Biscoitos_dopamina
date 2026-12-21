@@ -345,3 +345,55 @@ section[id]{scroll-margin-top:76px}
   .pack-head h3{font-size:20px}
   .flavor{padding-left:8px}
 }
+
+/* ---------- Dois menus ---------- */
+.menus{padding-bottom:24px}
+.menu-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;margin-top:28px}
+.menu-card{position:relative;display:flex;flex-direction:column;gap:8px;text-decoration:none;border-radius:24px;padding:30px 30px 26px;transition:transform .25s var(--ease),box-shadow .25s}
+.menu-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(45,23,0,.16)}
+.mc-1{background:var(--brown);color:var(--cream)}.mc-1:hover{color:var(--cream)}
+.mc-2{background:var(--yellow);color:var(--brown)}.mc-2:hover{color:var(--brown)}
+.mc-num{position:absolute;top:18px;right:24px;font-family:'Rubik Dirt',Montserrat,sans-serif;font-size:64px;line-height:1;opacity:.35}
+.mc-title{font-size:26px;font-weight:900;letter-spacing:-.02em;line-height:1.15;max-width:80%}
+.mc-desc{font-size:15px;opacity:.85;margin-bottom:10px}
+.mc-list{font-size:15px;padding:8px 0;border-top:1px solid currentColor;border-color:rgba(128,96,40,.35)}
+.mc-go{margin-top:12px;font-weight:800;font-size:16px}
+.mc-1 .mc-go{color:var(--yellow)}
+
+/* ---------- Pacotes: um só sabor ---------- */
+.packs{display:flex!important;flex-direction:column;align-items:stretch!important;gap:34px}
+.pk-head{display:flex;align-items:baseline;gap:14px;margin-bottom:14px;flex-wrap:wrap}
+.pk-head h3{margin:0;font-size:24px;font-weight:900;letter-spacing:-.01em}
+.pk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.flv{position:relative;display:flex;flex-direction:column;background:#fff;border:2px solid #EEDFC0;border-radius:16px;overflow:hidden;cursor:pointer;transition:border-color .2s,transform .2s var(--ease),box-shadow .2s}
+.flv:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(45,23,0,.12)}
+.flv input{position:absolute;opacity:0;pointer-events:none}
+.flv img,.flv-noimg{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--cream)}
+.flv-noimg{display:flex;align-items:center;justify-content:center;font-family:'Rubik Dirt',Montserrat,sans-serif;font-size:64px;color:#C9A86A;background:linear-gradient(160deg,#FFF4D6,#F3E2B8)}
+.flv-name{padding:10px 12px 0;font-weight:800;font-size:15px}
+.flv-price{padding:2px 12px 12px;font-size:14px;font-weight:700;color:#9A6B12}
+.flv.on{border-color:var(--brown);box-shadow:0 0 0 3px var(--yellow)}
+.flv.on::after{content:"✓";position:absolute;top:10px;right:10px;width:30px;height:30px;border-radius:50%;background:var(--brown);color:var(--yellow);display:flex;align-items:center;justify-content:center;font-weight:900}
+.flv:has(input:focus-visible){outline:3px solid var(--yellow);outline-offset:3px}
+.pack-pick{position:sticky;bottom:16px;z-index:30;margin-top:26px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--cream);border:2px solid var(--brown);border-radius:20px;padding:12px 16px;box-shadow:0 14px 30px rgba(45,23,0,.2)}
+.pack-pick[hidden]{display:none}
+.pack-pick img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.pp-info{display:flex;flex-direction:column;flex:1;min-width:160px}
+.pp-lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#9A6B12}
+.pp-info b{font-size:17px}.pp-info span:last-child{font-size:13px;color:#6B5330;font-weight:600}
+.pp-del{border:0;background:none;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer;color:var(--brown);min-height:44px}
+.pp-go{font-size:15px}
+.ps-line{font-weight:600}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+
+@media (max-width:760px){
+  .menu-cards{grid-template-columns:1fr;gap:14px;margin-top:20px}
+  .menu-card{padding:22px 22px 20px;border-radius:20px}
+  .mc-title{font-size:21px}.mc-num{font-size:48px}
+  .pk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pk-head h3{font-size:20px}
+  .pack-pick{bottom:calc(84px + env(safe-area-inset-bottom));gap:10px;padding:10px 12px}
+  .pack-pick img{width:46px;height:46px}
+  .pp-go{display:none}
+  .row2{grid-template-columns:1fr}
+}
