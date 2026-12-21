@@ -16,7 +16,8 @@ Edite o objeto `DATA` no início de `app.js` e as fotos em `img/` (nomes `premiu
 ## Conteúdos a atualizar
 - **Fotos novas dos modelos:** substituir os ficheiros em `img/` mantendo os nomes (`premium-01.jpg`, `plus-07.jpg`, `pro-12.jpg`…).
 - **Álbum Noivas:** lista `NOIVAS` no início de `app.js` (cada foto: `{ src: 'img/noivas-01.jpg', label: '…' }`).
-- **Pacotes simples:** lista `PACKS` no início de `app.js` (grupos, sabores, preços e fotos `img/sabor-*.jpg`). O cliente escolhe um só sabor por pedido.
+- **Pacotes simples:** lista `PACKS` no início de `app.js` (grupos, sabores, preços e fotos `img/sabor-*.jpg`). O cliente escolhe um pacote por pedido: um sabor do Dopamina Simples (1.500 Kz) ou a Mistura de 4 sabores do Dopamina Máxi (2.000 Kz; 4 sabores diferentes dos 9 do Simples, ou «escolha da casa» — lista `MIX_FLAVORS`).
+- **Nomes diferentes:** o cliente escreve a lista de nomes; acima de 20 unidades acrescem 200 Kz por cada unidade a mais (ex.: 30 un. → 10 × 200 Kz).
 - **Localização:** loja em -9.0052609, 13.4041287 (Zango 1, Icolo e Bengo). Os 3 links com `data-maps` em `index.html`: «Como chegar» abre o percurso (`/maps/dir/?api=1&destination=…`), os outros abrem o ponto (`/maps/search/?api=1&query=…`).
 
 ## Segurança

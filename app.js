@@ -11,21 +11,21 @@
   /* Pacotes simples (não personalizados) — editar aqui preços, sabores e fotos */
   var PACKS = [
     { id: 'simples', name: 'Dopamina Simples', size: '10 bolachas', flavors: [
-      { f: 'Baunilha', price: 1000, img: 'img/sabor-baunilha.jpg' },
-      { f: 'Limão', price: 1000, img: 'img/sabor-limao.jpg' },
-      { f: 'Canela', price: 1000, img: 'img/sabor-canela.jpg' },
-      { f: 'Morango', price: 1000, img: 'img/sabor-morango.jpg' },
-      { f: 'Ginguba', price: 1000, img: 'img/sabor-ginguba.jpg' },
-      { f: 'Coco', price: 1000, img: 'img/sabor-coco.jpg' },
-      { f: 'Gengibre', price: 1000, img: 'img/sabor-gengibre.jpg' },
+      { f: 'Baunilha', price: 1500, img: 'img/sabor-baunilha.jpg' },
+      { f: 'Limão', price: 1500, img: 'img/sabor-limao.jpg' },
+      { f: 'Canela', price: 1500, img: 'img/sabor-canela.jpg' },
+      { f: 'Morango', price: 1500, img: 'img/sabor-morango.jpg' },
+      { f: 'Ginguba', price: 1500, img: 'img/sabor-ginguba.jpg' },
+      { f: 'Coco', price: 1500, img: 'img/sabor-coco.jpg' },
+      { f: 'Gengibre', price: 1500, img: 'img/sabor-gengibre.jpg' },
       { f: 'Laranja', price: 1500, img: 'img/sabor-laranja.jpg' },
       { f: 'Chocolate', price: 1500, img: 'img/sabor-chocolate.jpg' }
     ] },
     { id: 'maxi', name: 'Dopamina Máxi', size: '16 bolachas', flavors: [
-      { f: 'Chocomenta', price: 2000, img: null },
-      { f: 'Misturas de sabores', price: 2000, img: 'img/sabor-mistura.jpg' }
+      { f: 'Mistura de 4 sabores', price: 2000, img: 'img/sabor-mistura.jpg', mix: 4 }
     ] }
   ];
+  var MIX_FLAVORS = PACKS[0].flavors.map(function (x) { return x.f; }); // os 4 sabores da mistura escolhem-se daqui
   /* Álbum Noivas — juntar fotos novas aqui (ficheiros em img/) */
   var NOIVAS = [
     { src: 'img/pro-01.jpg', label: 'Iniciais e data' },
@@ -67,6 +67,7 @@
   }
   function phoneOk(d) { return /^9\d{8}$/.test(d); }
   function fmtPhone(d) { return '+244 ' + d.slice(0, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6); }
+  function namesOf(s) { return String(s || '').split(/[,;\n]+/).map(function (x) { return clean(x, 30, NAME_RE); }).filter(function (x) { return x.length > 0; }).slice(0, 60); }
   function clampInt(v, lo, hi) { var n = parseInt(v, 10); if (isNaN(n)) n = 0; return Math.max(lo, Math.min(hi, n)); }
   // Impede que a página seja aberta dentro de outro site (clickjacking)
   if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.style.display = 'none'; } }
@@ -183,7 +184,7 @@
         '<span class="flv-name">' + fl.f + '</span><span class="flv-price">' + fmt(fl.price) + ' Kz</span></label>');
       var r = card.querySelector('input');
       r.addEventListener('change', function () {
-        if (r.checked) choosePack({ key: key, name: g.name, size: g.size, flavor: fl.f, price: fl.price, img: fl.img, qty: pack ? pack.qty : 1 });
+        if (r.checked) choosePack({ key: key, name: g.name, size: g.size, flavor: fl.f, price: fl.price, img: fl.img, mix: fl.mix || 0, qty: pack ? pack.qty : 1 });
       });
       radios.push(r);
       grp.querySelector('.pk-grid').appendChild(card);
@@ -194,6 +195,7 @@
     pack = p;
     radios.forEach(function (r) { r.checked = !!pack && r.value === pack.key; r.closest('.flv').classList.toggle('on', r.checked); });
     pick.hidden = !pack;
+    mixBox.hidden = !(pack && pack.mix);
     if (pack) {
       document.getElementById('pp-img').src = pack.img || 'img/logo.png';
       document.getElementById('pp-name').textContent = pack.name + ' · ' + pack.flavor;
@@ -202,6 +204,35 @@
     }
     update();
   }
+  /* Mistura: 4 sabores diferentes ou escolha da casa */
+  var mixBox = document.getElementById('mix'), mixChips = document.getElementById('mix-chips'), mixHint = document.getElementById('mix-hint');
+  var mix = { mode: 'escolher', picks: [] };
+  MIX_FLAVORS.forEach(function (f) {
+    var chip = el('<label class="chip"><input type="checkbox" value="' + f + '"><span>' + f + '</span></label>');
+    var cb = chip.querySelector('input');
+    cb.addEventListener('change', function () {
+      if (cb.checked) {
+        if (mix.picks.length >= 4) { cb.checked = false; toast('A mistura leva 4 sabores. Retire um para escolher ' + f + '.'); return; }
+        mix.picks.push(f);
+      } else mix.picks = mix.picks.filter(function (x) { return x !== f; });
+      chip.classList.toggle('on', cb.checked);
+      renderMix();
+    });
+    mixChips.appendChild(chip);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name=mixmode]'), function (r) {
+    r.addEventListener('change', function () { if (r.checked) { mix.mode = r.value === 'casa' ? 'casa' : 'escolher'; renderMix(); } });
+  });
+  function renderMix() {
+    var casa = mix.mode === 'casa';
+    document.getElementById('mix-pick').hidden = casa;
+    document.getElementById('mix-casa').hidden = !casa;
+    mixHint.textContent = mix.picks.length === 4 ? 'Sabores escolhidos: ' + mix.picks.join(', ') + '.' : 'Escolha 4 sabores diferentes (' + mix.picks.length + ' de 4).';
+    mixHint.classList.toggle('ok', mix.picks.length === 4);
+    update();
+  }
+  function mixText() { return mix.mode === 'casa' ? 'escolha da casa' : (mix.picks.length === 4 ? mix.picks.join(', ') : ''); }
+
   document.getElementById('pp-minus').addEventListener('click', function () { if (pack && pack.qty > 1) { pack.qty--; choosePack(pack); } });
   document.getElementById('pp-plus').addEventListener('click', function () { if (pack && pack.qty < 50) { pack.qty++; choosePack(pack); } });
   document.getElementById('pp-del').addEventListener('click', function () { choosePack(null); radios[0].focus(); });
@@ -248,10 +279,16 @@
         '<div class="field item-text"><label for="' + id + 't">Personalização</label><input id="' + id + 't" type="text" maxlength="40" placeholder="Ex.: B &amp; D 16.07"></div></div>' +
         '<div class="field"><label for="' + id + 'c">Cor pretendida</label><input id="' + id + 'c" type="text" list="cores" maxlength="40" placeholder="Escolha ou escreva (ex.: rosa e dourado)"></div>' +
         '<label class="check"><input type="checkbox"> Nomes diferentes em cada biscoito</label>' +
+        '<div class="field item-names" hidden><label for="' + id + 'n">Nomes (separados por vírgula)</label><textarea id="' + id + 'n" rows="2" maxlength="400" placeholder="Ex.: Ana, Bruno, Carla, Dário"></textarea><span class="names-count"></span></div>' +
         '<div class="item-sub"></div></div>');
       var sel = row.querySelector('select'), q = row.querySelector('input[type=number]'), t = row.querySelector('#' + id + 't'),
         cIn = row.querySelector('#' + id + 'c'), c = row.querySelector('input[type=checkbox]');
-      sel.value = it.model; q.value = it.qty; t.value = it.text; cIn.value = it.color; c.checked = it.diff;
+      var nIn = row.querySelector('#' + id + 'n'), nBox = row.querySelector('.item-names'), nCount = row.querySelector('.names-count');
+      sel.value = it.model; q.value = it.qty; t.value = it.text; cIn.value = it.color; c.checked = it.diff; nIn.value = it.names || ''; nBox.hidden = !it.diff;
+      function countNames() { var n = namesOf(it.names).length; nCount.textContent = n ? n + (n === 1 ? ' nome' : ' nomes') : ''; }
+      countNames();
+      nIn.addEventListener('input', function () { it.names = nIn.value; countNames(); update(); });
+      nIn.addEventListener('blur', function () { nIn.value = it.names = namesOf(nIn.value).join(', '); countNames(); update(); });
       sel.addEventListener('change', function () {
         if (!VALID[sel.value]) { sel.value = it.model; return; }
         var dup = items.some(function (o, j) { return j !== i && o.model === sel.value; });
@@ -261,7 +298,7 @@
       q.addEventListener('input', function () { it.qty = q.value; update(); });
       t.addEventListener('input', function () { it.text = t.value; it.pristine = false; update(); });
       cIn.addEventListener('input', function () { it.color = cIn.value; it.pristine = false; update(); });
-      c.addEventListener('change', function () { it.diff = c.checked; update(); });
+      c.addEventListener('change', function () { it.diff = c.checked; nBox.hidden = !c.checked; if (c.checked) nIn.focus(); update(); });
       t.addEventListener('blur', function () { t.value = it.text = clean(t.value, 40, TEXT_RE); update(); });
       cIn.addEventListener('blur', function () { cIn.value = it.color = clean(cIn.value, 40, COLOR_RE); update(); });
       q.addEventListener('blur', function () { if (q.value !== '') { q.value = it.qty = clampInt(q.value, 1, 500); update(); } });
@@ -290,6 +327,7 @@
 
   function problem() {
     if (!items.length && !pack) return 'Escolha pelo menos um modelo personalizado ou um pacote simples.';
+    if (pack && pack.mix && !mixText()) return 'Escolha os 4 sabores da Mistura (ou «Escolha da casa»).';
     if (items.some(function (it) { return clampInt(it.qty, 0, 500) < MIN; })) return 'Cada modelo personalizado precisa de pelo menos 6 unidades (máximo 500).';
     if (clean(nameIn.value, 60, NAME_RE).length < 2) return 'Escreva o seu nome para identificarmos o pedido.';
     if (!phoneOk(cleanPhone(telIn.value))) return 'Escreva um número de telefone angolano válido (9 dígitos, começa por 9).';
@@ -300,24 +338,24 @@
     var total = 0, lines = [], subs = itemsBox.querySelectorAll('.item-sub');
     items.forEach(function (it, i) {
       var price = DATA[lineOf(it.model)].price, qty = clampInt(it.qty, 0, 500);
-      var fee = it.diff && qty > 20 ? 200 * qty : 0, sub = qty * price + fee;
+      var extra = it.diff && qty > 20 ? qty - 20 : 0, fee = 200 * extra, sub = qty * price + fee;
       total += sub;
-      if (subs[i]) subs[i].textContent = qty + ' × ' + fmt(price) + ' Kz' + (fee ? ' + ' + fmt(fee) + ' Kz (nomes diferentes)' : '') + ' = ' + fmt(sub) + ' Kz';
+      if (subs[i]) subs[i].textContent = qty + ' × ' + fmt(price) + ' Kz' + (fee ? ' + ' + extra + ' × 200 Kz (nomes diferentes, acima de 20)' : '') + ' = ' + fmt(sub) + ' Kz';
       var txt = clean(it.text, 40, TEXT_RE), cor = clean(it.color, 40, COLOR_RE);
       lines.push((items.length > 1 ? (i + 1) + ') ' : '• ') + it.model + ' — ' + qty + ' unidades' +
         '\n   Personalização: ' + (txt || '(a definir)') +
         '\n   Cor: ' + (cor || '(a definir)') +
-        (it.diff ? '\n   Nomes diferentes em cada biscoito' : '') +
+        (it.diff ? '\n   Nomes diferentes: ' + (namesOf(it.names).join(', ') || '(lista a enviar)') + (fee ? '\n   Taxa nomes diferentes: ' + extra + ' × 200 Kz = ' + fmt(fee) + ' Kz' : '') : '') +
         '\n   Subtotal: ' + fmt(sub) + ' Kz');
     });
     var packLine = '';
     if (pack) {
       var ps = pack.price * pack.qty; total += ps;
-      packLine = '• ' + pack.name + ' (' + pack.size + ') · Sabor: ' + pack.flavor + ' × ' + pack.qty + ' = ' + fmt(ps) + ' Kz';
+      packLine = '• ' + pack.name + ' (' + pack.size + ') · ' + (pack.mix ? 'Mistura de 4 sabores: ' + (mixText() || '(por escolher)') : 'Sabor: ' + pack.flavor) + ' × ' + pack.qty + ' = ' + fmt(ps) + ' Kz';
       packsSum.innerHTML = '';
       var head = el('<div class="ps-head"><b>Pacote simples</b><a href="#pacotes">Alterar</a></div>');
       var line = document.createElement('div'); line.className = 'ps-line';
-      line.textContent = pack.name + ' · ' + pack.flavor + ' × ' + pack.qty + ' = ' + fmt(ps) + ' Kz';
+      line.textContent = pack.name + ' · ' + (pack.mix ? 'Mistura (' + (mixText() || '4 sabores por escolher') + ')' : pack.flavor) + ' × ' + pack.qty + ' = ' + fmt(ps) + ' Kz';
       packsSum.appendChild(head); packsSum.appendChild(line);
     } else {
       packsSum.innerHTML = '<div class="ps-empty">Quer juntar um pacote simples? <a href="#pacotes">Ver pacotes</a></div>';

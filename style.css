@@ -397,3 +397,28 @@ section[id]{scroll-margin-top:76px}
   .pp-go{display:none}
   .row2{grid-template-columns:1fr}
 }
+
+/* ---------- Mistura de 4 sabores ---------- */
+.mix{margin-top:22px;background:#fff;border:2px solid var(--brown);border-radius:20px;padding:20px 22px}
+.mix[hidden]{display:none}
+.mix h3{margin:0 0 12px;font-size:18px;font-weight:900}
+.mix-modes{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.mix-mode{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;padding:10px 16px;border:1.5px solid #D9C49A;border-radius:999px;cursor:pointer;min-height:44px}
+.mix-mode:has(input:checked){background:var(--brown);color:var(--yellow);border-color:var(--brown)}
+.mix-mode input{accent-color:var(--yellow)}
+.mix-hint{margin:0 0 10px;font-size:14px;font-weight:700;color:#8A2A00}
+.mix-hint.ok{color:#2E6B2E}
+.mix-casa{margin:0;font-weight:600;color:#6B5330}
+.mix-chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex;align-items:center;padding:10px 16px;border-radius:999px;background:var(--cream);border:1.5px solid #E8D7B0;font-weight:700;font-size:15px;cursor:pointer;min-height:44px}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip.on{background:var(--yellow);border-color:var(--brown)}
+.chip.on span::before{content:"✓ "}
+.chip:has(input:focus-visible){outline:3px solid var(--yellow);outline-offset:2px}
+
+/* ---------- Lista de nomes ---------- */
+.item-names[hidden]{display:none}
+.item-names textarea{font:inherit;padding:10px 12px;border-radius:12px;border:1.5px solid #D9C49A;background:#fff;color:var(--brown);font-weight:600;resize:vertical;min-height:64px;font-size:16px}
+.item-names textarea:focus{outline:3px solid var(--yellow);outline-offset:1px}
+.names-count{font-size:13px;font-weight:700;color:#9A6B12}
+@media (max-width:760px){.mix{padding:16px}.chip{font-size:14px;padding:9px 13px}}
