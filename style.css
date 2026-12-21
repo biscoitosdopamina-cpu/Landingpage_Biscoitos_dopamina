@@ -41,7 +41,7 @@ img{max-width:100%}
 .hero h1{margin:18px 0 0;font-family:'Rubik Dirt',Montserrat,sans-serif;font-weight:400;font-size:84px;line-height:.95;color:var(--yellow)}
 .hero-sub{margin:14px 0 0;font-size:34px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
 .hero-lead{margin:26px 0 0;font-size:18px;line-height:1.6;max-width:520px;color:#EADCBF}
-.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}
 .facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:44px;padding-top:26px;border-top:1px solid #4A3415}
 .facts b{display:block;font-size:28px;font-weight:900;color:var(--yellow)}.facts span{font-size:14px;color:#D9C8A6}
 .hero-pics{flex:1 1 420px;min-width:0;position:relative;height:520px}
