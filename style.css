@@ -278,3 +278,70 @@ section[id]{scroll-margin-top:76px}
 .toast[hidden]{display:none}
 .pol img{height:auto !important}
 @media (max-width:760px){.item-row{grid-template-columns:96px minmax(0,1fr)}.item{padding:12px}.item-top{gap:10px}.item-thumb{width:48px;height:48px}.item-del{width:44px}}
+
+/* ---------- Fotos do topo: lado a lado, sem sobreposição ---------- */
+.hero-pics{height:auto!important;max-width:none!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start;padding:24px 4px 40px}
+.hero-pics .pol{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;padding:10px 10px 38px}
+.hero-pics .pol-a{transform:rotate(-5deg) translateY(28px)}
+.hero-pics .pol-c{order:2;transform:rotate(2deg)}
+.hero-pics .pol-b{order:3;transform:rotate(6deg) translateY(40px)}
+.hero-pics .tape{width:70px;margin-left:-35px;height:22px;top:-11px}
+.hero-pics figcaption{left:10px;bottom:9px}
+
+/* ---------- Botão do mapa ---------- */
+.map-btn{margin-top:22px;font-size:15px}
+.map-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Álbum Noivas ---------- */
+.noivas{background:#FBEFE6}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:18px;margin-bottom:32px}
+.al-item{margin:0;position:relative;background:#fff;padding:8px 8px 34px;box-shadow:0 10px 24px rgba(45,23,0,.12);border-radius:4px}
+.al-item img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.al-item figcaption{position:absolute;left:10px;bottom:9px;font-size:13px;font-weight:700}
+.al-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;aspect-ratio:3/4.6;background:rgba(255,255,255,.55);border:2px dashed #D9B9A0;box-shadow:none;padding:8px;color:#9A6B4A}
+.al-empty svg{width:30px;height:30px;fill:none;stroke:#C99A7A;stroke-width:1.8}
+.al-empty span{font-size:13px;font-weight:700}
+#noivas-wa svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Pacotes simples ---------- */
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;align-items:start}
+.pack{background:var(--cream);border:1px solid #EEDFC0;border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:18px}
+.pack-head{display:flex;align-items:center;gap:20px}
+.pack-head h3{margin:0;font-size:24px;line-height:1.1;font-weight:900;letter-spacing:-.01em}
+.pack-size{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:#9A6B12;text-transform:uppercase;letter-spacing:.12em}
+.pack-pic{position:relative;flex:none;margin:0;width:110px;background:#fff;padding:6px 6px 18px;box-shadow:0 8px 18px rgba(45,23,0,.18);transform:rotate(-4deg)}
+.pack-pic img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.pack-pic .tape{width:56px;margin-left:-28px;height:16px;top:-8px}
+.tier{border-top:1.5px dashed #D9C49A;padding-top:14px}
+.tier-price{display:inline-block;background:var(--yellow);font-weight:900;font-size:18px;padding:5px 14px;border-radius:999px;margin-bottom:10px}
+.flavors{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.flavor{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 6px 6px 12px;border-radius:12px;transition:background .2s}
+.flavor.on{background:#fff}
+.fl-name{font-weight:700;font-size:16px}
+.stepper{display:inline-flex;align-items:center;gap:4px}
+.stepper button{width:40px;height:40px;border-radius:50%;border:1.5px solid #D9C49A;background:#fff;font:inherit;font-size:20px;font-weight:800;color:var(--brown);cursor:pointer;line-height:1}
+.stepper button:hover{background:var(--yellow);border-color:var(--yellow)}
+.stepper output{min-width:28px;text-align:center;font-weight:900;font-size:16px}
+.flavor.on .stepper output{color:#9A6B12}
+
+/* resumo dos pacotes no formulário */
+.packs-sum{background:#fff;border:1.5px dashed #D9C49A;border-radius:14px;padding:12px 14px;font-size:14px}
+.ps-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.ps-head a,.ps-empty a{font-weight:800}
+.packs-sum ul{margin:0;padding-left:18px;line-height:1.6}
+.ps-empty{color:#6B5330;font-weight:600}
+
+@media (max-width:760px){
+  .hero-pics{gap:10px;padding:10px 0 34px}
+  .hero-pics .pol{padding:6px 6px 26px}
+  .hero-pics .pol figcaption{font-size:11px;left:7px;bottom:6px}
+  .hero-pics .tape{width:46px;margin-left:-23px;height:15px;top:-7px}
+  .hero-pics .pol-a{transform:rotate(-5deg) translateY(16px)}
+  .hero-pics .pol-b{transform:rotate(6deg) translateY(22px)}
+  .album{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .packs{grid-template-columns:1fr;gap:16px}
+  .pack{padding:18px;border-radius:18px}
+  .pack-pic{width:84px}
+  .pack-head h3{font-size:20px}
+  .flavor{padding-left:8px}
+}
