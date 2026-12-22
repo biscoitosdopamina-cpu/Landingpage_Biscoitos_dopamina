@@ -422,3 +422,10 @@ section[id]{scroll-margin-top:76px}
 .item-names textarea:focus{outline:3px solid var(--yellow);outline-offset:1px}
 .names-count{font-size:13px;font-weight:700;color:#9A6B12}
 @media (max-width:760px){.mix{padding:16px}.chip{font-size:14px;padding:9px 13px}}
+
+/* ---------- Pedido vazio e notas ---------- */
+.items-empty{margin:0 0 4px;padding:16px 18px;border:1.5px dashed #D9C49A;border-radius:16px;background:#fff;color:#6B5330;font-weight:600;font-size:15px;line-height:1.45}
+#f-notas{font:inherit;font-size:16px;font-weight:600;color:var(--brown);padding:12px 14px;border-radius:14px;border:1.5px solid #D9C49A;background:#fff;resize:vertical;min-height:84px;width:100%;box-sizing:border-box}
+#f-notas:focus{outline:3px solid var(--yellow);outline-offset:1px}
+.field .opt{font-weight:500;opacity:.7}
+.notes-count{align-self:flex-end;font-size:12px;font-weight:700;color:#9A6B12}

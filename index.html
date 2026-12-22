@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <div class="lp">
@@ -93,16 +93,6 @@
   </div>
 </section>
 
-<section id="galeria" class="sec sec-tight">
-  <div class="wrap">
-    <div class="center">
-      <h2 class="h2">Os modelos</h2>
-      <p class="lead lead-center"><span class="hint-hover">Passe por cima de uma pasta para espreitar e abra-a para ver todos os modelos da coleção.</span><span class="hint-touch">Deslize para o lado e toque numa pasta para ver todos os modelos da coleção.</span></p>
-    </div>
-    <div class="folders" id="folders"></div>
-  </div>
-</section>
-
 <section id="personalizar" class="sec dark">
   <div class="wrap">
     <p class="eyebrow eyebrow-yellow">Regras para personalizar</p>
@@ -173,7 +163,7 @@
       <ul>
         <li><strong>Preços por unidade</strong>, com mínimo de 6 biscoitos.</li>
         <li><strong>20 dias de conservação.</strong> Basta guardá-los em local seco.</li>
-        <li><strong>Não fazemos entregas.</strong> O levantamento é feito no <strong>Zango 1, Icolo e Bengo</strong> (não em Luanda).</li>
+        <li><strong>Não fazemos entregas.</strong> O levantamento é feito no <strong>Zango 1, Icolo e Bengo</strong>.</li>
       </ul>
       <a class="btn btn-dark map-btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=-9.0052609%2C13.4041287" target="_blank" rel="noopener noreferrer" data-maps><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Como chegar (Google Maps)</a>
     </div>
@@ -196,14 +186,15 @@
         <div class="field"><label for="f-nome">O seu nome</label><input id="f-nome" type="text" autocomplete="name" maxlength="60" placeholder="Nome e apelido"></div>
         <div class="field"><label for="f-tel">Telefone</label><input id="f-tel" type="tel" autocomplete="tel" inputmode="tel" maxlength="17" placeholder="9XX XXX XXX"></div>
       </div>
-      <div class="items-head"><span class="items-title">Biscoitos personalizados</span><span class="items-count" id="items-count">1 de 3</span></div>
+      <div class="items-head"><span class="items-title">Biscoitos personalizados</span><span class="items-count" id="items-count">0 de 3</span></div>
       <div class="items" id="items"></div>
-      <button type="button" class="add-item" id="add-item">+ Adicionar outro modelo</button>
+      <button type="button" class="add-item" id="add-item">+ Adicionar modelo personalizado</button>
       <div class="packs-sum" id="packs-sum"></div>
       <div class="field"><label for="f-data">Data do levantamento</label><input id="f-data" type="date"></div>
+      <div class="field"><label for="f-notas">Notas <span class="opt">(opcional)</span></label><textarea id="f-notas" rows="3" maxlength="300" autocomplete="off" spellcheck="true" placeholder="Ex.: tema da festa, hora preferida para levantar, alergias"></textarea><span class="notes-count" id="notas-count">0 / 300</span></div>
       <p class="alert" id="f-alert" role="alert" hidden></p>
       <div class="total">
-        <div><div class="t-lbl">Valor estimado</div><div class="t-val"><span id="t-val">12.000</span> Kz</div><div class="t-sub" id="t-sub">12 × 1.000 Kz</div></div>
+        <div><div class="t-lbl">Valor estimado</div><div class="t-val"><span id="t-val">0</span> Kz</div><div class="t-sub" id="t-sub"></div></div>
         <a class="btn btn-dark btn-lg" id="wa" href="https://wa.me/244935988330" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Enviar pelo WhatsApp</a>
       </div>
       <p class="fine">Pode juntar até 3 modelos personalizados (mínimo de 6 unidades cada) e um pacote simples no mesmo pedido. Levantamento no Zango 1, Icolo e Bengo. O valor é indicativo: a Biscoitos Dopamina confirma o preço final e a disponibilidade da data.</p>
@@ -239,6 +230,6 @@
   </div>
 </div>
 
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

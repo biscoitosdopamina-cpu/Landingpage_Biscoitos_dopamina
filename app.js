@@ -57,6 +57,7 @@
     s = s.replace(/\s+/g, ' ').trim();
     return s.slice(0, max);
   }
+  var NOTES_RE = /[^A-Za-zÀ-ÖØ-öø-ÿ0-9 &.,'\/:!?()+\-ºª°"]/g; // notas: só texto simples
   var NAME_RE = /[^A-Za-zÀ-ÖØ-öø-ÿ' .-]/g;          // nome: só letras, espaço, apóstrofo, ponto e hífen
   var TEXT_RE = /[^A-Za-zÀ-ÖØ-öø-ÿ0-9 &.,'\/:!?()+-]/g; // personalização
   var COLOR_RE = /[^A-Za-zÀ-ÖØ-öø-ÿ ,/-]/g;          // cor
@@ -86,30 +87,6 @@
       '<button type="button" class="btn ' + s.btn + '" aria-haspopup="dialog">Ver modelos ' + d.name + '</button></div>');
     card.querySelector('button').addEventListener('click', function (e) { openFolder(k, e.currentTarget); });
     linesBox.appendChild(card);
-  });
-
-  /* ---------- Pastas ---------- */
-  var foldersBox = document.getElementById('folders');
-  var ORDER = [1, 2, 0, 3, 4];
-  KEYS.forEach(function (k) {
-    var d = DATA[k], s = FOLD_STYLE[k];
-    var prev = ORDER.map(function (src, i) {
-      var off = i - 2, dist = Math.abs(off), lift = Math.max(0, 2 - dist) * 8;
-      var x = off * 44, y = 8 - lift, r = off * 6, sc = dist === 0 ? 1.04 : dist === 1 ? 0.95 : 0.88;
-      var o = dist === 0 ? 1 : dist === 1 ? 0.8 : 0.6;
-      var vars = '--x:' + x + 'px;--y:' + y + 'px;--r:' + r + 'deg;--s:' + sc + ';--o:' + o +
-        ';--ox:' + Math.round(x * 1.45) + 'px;--oy:' + (y - 26) + 'px;--or:' + (r * 1.35).toFixed(1) + 'deg;--os:' + (sc * 1.03).toFixed(3) + ';z-index:' + (10 - dist);
-      return '<span class="fold-prev" style="' + vars + '"><img src="' + img(k, d.nums[src]) + '" alt="" loading="lazy"></span>';
-    }).join('');
-    var b = el('<button type="button" class="fold" aria-haspopup="dialog" aria-label="Abrir pasta Dopamina ' + d.name + ', ' + d.nums.length + ' modelos">' +
-      '<span aria-hidden="true" class="fold-back" style="background:' + s.back + '"></span>' +
-      '<span aria-hidden="true" class="fold-prevs">' + prev + '</span>' +
-      '<span class="fold-front" style="background:' + s.front + ';color:' + s.fg + '">' +
-      '<span class="fold-title">Dopamina ' + d.name + '</span>' +
-      '<span class="fold-meta" style="border-color:' + s.line + '"><b>' + d.nums.length + ' modelos</b><span>' + fmt(d.price) + ' Kz / un.</span></span>' +
-      '</span></button>');
-    b.addEventListener('click', function (e) { openFolder(k, e.currentTarget); });
-    foldersBox.appendChild(b);
   });
 
   /* ---------- Janela da pasta ---------- */
@@ -172,7 +149,7 @@
 
   /* ---------- Pacotes simples: um só sabor ---------- */
   var pack = null; // { key, name, size, flavor, price, img, qty }
-  var packsBox = document.getElementById('packs'), pick = document.getElementById('pack-pick');
+  var packsBox = document.getElementById('packs'), packPickEl = document.getElementById('pack-pick');
   var radios = [];
   PACKS.forEach(function (g) {
     var grp = el('<div class="pk-group"><div class="pk-head"><h3>' + g.name + '</h3><span class="pack-size">' + g.size + '</span></div><div class="pk-grid"></div></div>');
@@ -194,7 +171,7 @@
   function choosePack(p) {
     pack = p;
     radios.forEach(function (r) { r.checked = !!pack && r.value === pack.key; r.closest('.flv').classList.toggle('on', r.checked); });
-    pick.hidden = !pack;
+    packPickEl.hidden = !pack;
     mixBox.hidden = !(pack && pack.mix);
     if (pack) {
       document.getElementById('pp-img').src = pack.img || 'img/logo.png';
@@ -243,7 +220,7 @@
     countEl = document.getElementById('items-count'), dateIn = document.getElementById('f-data'), nameIn = document.getElementById('f-nome'), telIn = document.getElementById('f-tel'),
     alertBox = document.getElementById('f-alert'), tVal = document.getElementById('t-val'), packsSum = document.getElementById('packs-sum'),
     tSub = document.getElementById('t-sub'), wa = document.getElementById('wa'), toastEl = document.getElementById('toast');
-  var items = [{ model: 'Plus 01', qty: 12, text: '', color: '', diff: false, pristine: true }];
+  var items = []; // começa vazio: só entra o que o cliente escolher
   var uid = 0;
   var optionsHTML = KEYS.map(function (k) {
     var d = DATA[k];
@@ -261,7 +238,6 @@
   function addOrFocus(code) {
     if (!VALID[code]) return 'exists';
     for (var i = 0; i < items.length; i++) if (items[i].model === code) return 'exists';
-    if (items.length === 1 && items[0].pristine) { items[0].model = code; items[0].pristine = false; render(); return 'added'; }
     if (items.length >= MAX) return 'full';
     items.push({ model: code, qty: 12, text: '', color: '', diff: false });
     render(); return 'added';
@@ -305,6 +281,7 @@
       row.querySelector('.item-del').addEventListener('click', function () { items.splice(i, 1); render(); addBtn.focus(); });
       itemsBox.appendChild(row);
     });
+    if (!items.length) itemsBox.appendChild(el('<p class="items-empty">Ainda não escolheu nenhum biscoito personalizado. Abra um dos menus acima e toque em «Escolher», ou use o botão abaixo.</p>'));
     countEl.textContent = items.length + ' de ' + MAX;
     addBtn.hidden = items.length >= MAX;
     addBtn.textContent = items.length ? '+ Adicionar outro modelo' : '+ Adicionar modelo personalizado';
@@ -315,11 +292,14 @@
     var used = items.map(function (o) { return o.model; });
     var all = []; KEYS.forEach(function (k) { DATA[k].nums.forEach(function (n) { all.push(DATA[k].name + ' ' + n); }); });
     var free = all.filter(function (m) { return used.indexOf(m) < 0; })[0];
-    items.forEach(function (o) { o.pristine = false; });
     items.push({ model: free, qty: 12, text: '', color: '', diff: false });
     render();
     var sels = itemsBox.querySelectorAll('select'); sels[sels.length - 1].focus();
   });
+  var notesIn = document.getElementById('f-notas'), notesCount = document.getElementById('notas-count');
+  function notesCnt() { notesCount.textContent = notesIn.value.length + ' / 300'; }
+  notesIn.addEventListener('input', function () { if (notesIn.value.length > 300) notesIn.value = notesIn.value.slice(0, 300); notesCnt(); update(); });
+  notesIn.addEventListener('blur', function () { notesIn.value = clean(notesIn.value, 300, NOTES_RE); notesCnt(); update(); });
   var today = new Date(); dateIn.min = today.toISOString().slice(0, 10);
   [dateIn, nameIn, telIn].forEach(function (x) { x.addEventListener('input', update); x.addEventListener('change', update); });
   nameIn.addEventListener('blur', function () { nameIn.value = clean(nameIn.value, 60, NAME_RE); update(); });
@@ -367,14 +347,15 @@
     tSub.textContent = parts.join(' + ');
     var pr = problem(); alertBox.textContent = pr; alertBox.hidden = !pr || !update.shown;
     var dt = /^\d{4}-\d{2}-\d{2}$/.test(dateIn.value) ? dateIn.value.split('-').reverse().join('/') : '(a combinar)';
-    var nm = clean(nameIn.value, 60, NAME_RE), tel = cleanPhone(telIn.value);
+    var nm = clean(nameIn.value, 60, NAME_RE), tel = cleanPhone(telIn.value), notas = clean(notesIn.value, 300, NOTES_RE);
     var msg = 'Olá, Biscoitos Dopamina! Gostaria de fazer um pedido.' +
       '\n\nNome: ' + (nm || '(por indicar)') +
       '\nTelefone: ' + (phoneOk(tel) ? fmtPhone(tel) : '(por indicar)') +
       (lines.length ? '\n\nBISCOITOS PERSONALIZADOS\n' + lines.join('\n\n') : '') +
       (packLine ? '\n\nPACOTE SIMPLES\n' + packLine : '') +
       '\n\nLevantamento: Zango 1, Icolo e Bengo' +
-      '\nData de levantamento: ' + dt + '\nValor estimado: ' + fmt(total) + ' Kz';
+      '\nData de levantamento: ' + dt + '\nValor estimado: ' + fmt(total) + ' Kz' +
+      (notas ? '\n\nNotas: ' + notas : '');
     wa.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg.slice(0, 1800));
     wa.setAttribute('aria-disabled', pr ? 'true' : 'false');
   }
