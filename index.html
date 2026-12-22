@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <title>Biscoitos Dopamina — Uma dose de alegria</title>
@@ -13,10 +13,8 @@
 <meta property="og:image" content="img/og.jpg">
 <meta name="theme-color" content="#2D1700">
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="preload" href="fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <div class="lp">
@@ -201,6 +199,7 @@
         <a class="btn btn-dark btn-lg" id="wa" href="https://wa.me/244935988330" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Enviar pelo WhatsApp</a>
       </div>
       <p class="fine">Pode juntar até 3 modelos personalizados (mínimo de 6 unidades cada) e vários pacotes simples no mesmo pedido. Levantamento no Zango 1, Icolo e Bengo. O valor é indicativo: a Biscoitos Dopamina confirma o preço final e a disponibilidade da data.</p>
+      <p class="fine privacy-note">🔒 Este site não guarda os seus dados nem usa cookies. O nome, o telefone e o pedido só seguem para a Biscoitos Dopamina quando toca em «Enviar pelo WhatsApp», e são usados apenas para tratar a sua encomenda. <a href="privacidade.html">Política de privacidade</a></p>
     </form>
     <datalist id="cores"><option value="Como na foto"><option value="Branco"><option value="Rosa"><option value="Azul"><option value="Azul-bebé"><option value="Lilás"><option value="Vermelho"><option value="Verde"><option value="Amarelo"><option value="Laranja"><option value="Dourado"><option value="Prateado"><option value="Preto"></datalist>
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -215,6 +214,7 @@
       <a href="https://www.instagram.com/biscoitos_dopamina/" target="_blank" rel="noopener noreferrer">@biscoitos_dopamina</a>
       <a class="js-phone" aria-haspopup="dialog" href="https://wa.me/244935988330" target="_blank" rel="noopener noreferrer">(+244) 935 988 330</a>
       <a href="https://www.google.com/maps/search/?api=1&amp;query=-9.0052609%2C13.4041287" target="_blank" rel="noopener noreferrer" data-maps>Zango 1, Icolo e Bengo</a>
+      <a href="privacidade.html">Privacidade e cookies</a>
     </div>
   </div>
 </footer>
@@ -242,6 +242,6 @@
   </div>
 </div>
 
-<script src="app.js?v=15"></script>
+<script src="app.js?v=16"></script>
 </body>
 </html>

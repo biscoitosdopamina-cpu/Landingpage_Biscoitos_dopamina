@@ -27,3 +27,8 @@ Edite o objeto `DATA` no início de `app.js` e as fotos em `img/` (nomes `premiu
 - Nenhum texto do cliente é inserido no HTML da página (só como texto simples).
 - A página recusa ser aberta dentro de outro site.
 - **Conta GitHub:** manter a verificação em dois passos (2FA) ativa; é a única forma de alterar o site.
+
+## Privacidade e cookies
+- `privacidade.html` tem a política de privacidade e cookies (Lei n.º 22/11 e Lei n.º 23/11). Atualize a data no topo da página sempre que a alterar.
+- O site **não usa cookies** nem armazenamento no navegador. Se um dia acrescentar estatísticas (ex.: Google Analytics) ou publicidade, é preciso pedir consentimento antes e atualizar a política.
+- As fontes (Montserrat e Rubik Dirt, licença SIL OFL 1.1, ver `fonts/`) são servidas pelo próprio site, sem pedidos ao Google.

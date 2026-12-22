@@ -1,3 +1,5 @@
+@font-face{font-family:Montserrat;font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/montserrat-latin-wght-normal.woff2) format('woff2-variations'),url(fonts/montserrat-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Rubik Dirt';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/rubik-dirt-latin-400-normal.woff2) format('woff2')}
 :root{--brown:#2D1700;--brown2:#3D2508;--yellow:#FDC122;--cream:#FFF4D6;--paper:#FFF8E9;--ink2:#5C4320;--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -485,3 +487,18 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 .csheet-x{margin-top:4px;min-height:48px;border:0;border-radius:16px;background:var(--cream);font:inherit;font-weight:800;font-size:16px;color:var(--brown);cursor:pointer}
 @media (min-width:761px){.csheet{align-items:center}}
 @media (prefers-reduced-motion:reduce){.csheet-panel,.csheet-back{animation:none}}
+
+/* ---------- Nota e página de privacidade ---------- */
+.privacy-note a{font-weight:800}
+.legal{max-width:760px;margin:0 auto;padding:56px 24px 80px;line-height:1.65;font-size:16px;color:var(--ink2)}
+.legal h1{font-size:38px;font-weight:900;letter-spacing:-.02em;color:var(--brown);margin:8px 0 6px;line-height:1.1}
+.legal h2{font-size:21px;font-weight:900;color:var(--brown);margin:34px 0 8px}
+.legal .upd{font-size:14px;font-weight:700;color:#9A6B12;margin:0 0 26px}
+.legal ul{padding-left:20px}.legal li{margin:4px 0}
+.legal table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+.legal th,.legal td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid #E8D7B0}
+.legal th{color:var(--brown);font-weight:800;background:var(--cream)}
+.legal .box{background:var(--cream);border:1px solid #EEDFC0;border-radius:16px;padding:16px 18px;margin:16px 0}
+.legal a{font-weight:700}
+.back-link{display:inline-block;margin-bottom:8px;font-weight:800;text-decoration:none}
+@media (max-width:760px){.legal{padding:36px 20px 64px;font-size:15px}.legal h1{font-size:30px}.legal table{font-size:14px}.legal th,.legal td{padding:8px}}
