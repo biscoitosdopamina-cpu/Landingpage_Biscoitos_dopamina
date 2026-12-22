@@ -429,6 +429,17 @@
     io.observe(document.getElementById('topo'));
     io.observe(document.getElementById('pedido'));
   }
+  /* ---------- Número de telefone: ligar ou WhatsApp ---------- */
+  var csheet = document.getElementById('csheet'), cLast = null;
+  function closeSheet() { if (csheet.hidden) return; csheet.hidden = true; document.body.classList.remove('lock'); if (cLast) cLast.focus(); }
+  Array.prototype.forEach.call(document.querySelectorAll('.js-phone'), function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault(); cLast = a; csheet.hidden = false; document.body.classList.add('lock');
+      requestAnimationFrame(function () { document.getElementById('c-call').focus(); });
+    });
+  });
+  csheet.addEventListener('click', function (e) { if (e.target.closest('[data-cclose]') || e.target.closest('.csheet-opt')) setTimeout(closeSheet, 0); });
+  document.addEventListener('keydown', function (e) { if (!csheet.hidden && e.key === 'Escape') { e.preventDefault(); closeSheet(); } });
   renderPacks();
   render();
 })();

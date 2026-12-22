@@ -468,3 +468,20 @@ a.add-item{display:inline-flex;align-items:center;justify-content:center;text-de
 input[type=date]{-webkit-appearance:none;appearance:none;display:block;width:100%;min-width:0;max-width:100%;line-height:46px;text-align:left}
 input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 input[type=date]::-webkit-datetime-edit{padding:0}
+
+/* ---------- Escolha: ligar ou WhatsApp ---------- */
+.csheet{position:fixed;inset:0;z-index:150;display:flex;align-items:flex-end;justify-content:center}
+.csheet[hidden]{display:none}
+.csheet-back{position:absolute;inset:0;border:0;padding:0;background:rgba(45,23,0,.6);cursor:default;animation:ovIn .2s ease-out both}
+.csheet-panel{position:relative;width:100%;max-width:440px;margin:0 12px calc(12px + env(safe-area-inset-bottom));background:var(--paper);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.35);animation:csUp .3s var(--ease) both}
+@keyframes csUp{from{transform:translateY(40px);opacity:0}}
+.csheet-t{margin:2px 4px 6px;font-weight:800;font-size:15px;text-align:center;color:#6B5330}
+.csheet-opt{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:#fff;border:1.5px solid #E8D7B0;text-decoration:none;min-height:60px}
+.csheet-opt:hover,.csheet-opt:focus-visible{border-color:var(--brown)}
+.csheet-opt svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--brown);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.csheet-opt span{display:flex;flex-direction:column}
+.csheet-opt b{font-size:17px}.csheet-opt small{font-size:13px;color:#6B5330;font-weight:600}
+.c-wa{background:#25D366;border-color:#25D366}.c-wa svg{stroke:#fff}.c-wa b,.c-wa small{color:#fff}
+.csheet-x{margin-top:4px;min-height:48px;border:0;border-radius:16px;background:var(--cream);font:inherit;font-weight:800;font-size:16px;color:var(--brown);cursor:pointer}
+@media (min-width:761px){.csheet{align-items:center}}
+@media (prefers-reduced-motion:reduce){.csheet-panel,.csheet-back{animation:none}}
