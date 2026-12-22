@@ -147,8 +147,10 @@
   });
   document.getElementById('noivas-wa').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent('Olá, Biscoitos Dopamina! Gostaria de um orçamento para biscoitos de casamento.');
 
-  /* ---------- Pacotes simples: um só sabor ---------- */
-  var pack = null; // { key, name, size, flavor, price, img, qty }
+  /* ---------- Pacotes simples: vários pacotes no mesmo pedido ---------- */
+  var pack = null;   // escolha em curso na secção Pacotes: { key, name, size, flavor, price, img, mix, qty }
+  var packs = [];    // pacotes já juntados ao pedido: { id, name, size, flavor, price, img, mix, mixTxt, qty }
+  var PMAX = 10, PQMAX = 50;
   var packsBox = document.getElementById('packs'), packPickEl = document.getElementById('pack-pick');
   var radios = [];
   PACKS.forEach(function (g) {
@@ -158,10 +160,10 @@
       var card = el('<label class="flv">' +
         '<input type="radio" name="sabor" value="' + key + '">' +
         (fl.img ? '<img src="' + fl.img + '" alt="" loading="lazy">' : '<span class="flv-noimg" aria-hidden="true">' + fl.f.charAt(0) + '</span>') +
-        '<span class="flv-name">' + fl.f + '</span><span class="flv-price">' + fmt(fl.price) + ' Kz</span></label>');
+        '<span class="flv-name">' + fl.f + '</span><span class="flv-price">' + fmt(fl.price) + ' Kz</span><span class="flv-in" hidden></span></label>');
       var r = card.querySelector('input');
       r.addEventListener('change', function () {
-        if (r.checked) choosePack({ key: key, name: g.name, size: g.size, flavor: fl.f, price: fl.price, img: fl.img, mix: fl.mix || 0, qty: pack ? pack.qty : 1 });
+        if (r.checked) choosePack({ key: key, name: g.name, size: g.size, flavor: fl.f, price: fl.price, img: fl.img, mix: fl.mix || 0, qty: 1 });
       });
       radios.push(r);
       grp.querySelector('.pk-grid').appendChild(card);
@@ -179,7 +181,6 @@
       document.getElementById('pp-qty').textContent = pack.qty;
       document.getElementById('pp-price').textContent = pack.size + ' · ' + fmt(pack.price) + ' Kz cada · ' + fmt(pack.price * pack.qty) + ' Kz';
     }
-    update();
   }
   /* Mistura: 4 sabores diferentes ou escolha da casa */
   var mixBox = document.getElementById('mix'), mixChips = document.getElementById('mix-chips'), mixHint = document.getElementById('mix-hint');
@@ -211,14 +212,37 @@
   function mixText() { return mix.mode === 'casa' ? 'escolha da casa' : (mix.picks.length === 4 ? mix.picks.join(', ') : ''); }
 
   document.getElementById('pp-minus').addEventListener('click', function () { if (pack && pack.qty > 1) { pack.qty--; choosePack(pack); } });
-  document.getElementById('pp-plus').addEventListener('click', function () { if (pack && pack.qty < 50) { pack.qty++; choosePack(pack); } });
-  document.getElementById('pp-del').addEventListener('click', function () { choosePack(null); radios[0].focus(); });
+  document.getElementById('pp-plus').addEventListener('click', function () { if (pack && pack.qty < PQMAX) { pack.qty++; choosePack(pack); } });
+  document.getElementById('pp-x').addEventListener('click', function () { choosePack(null); radios[0].focus(); });
+  var ppAdd = document.getElementById('pp-add'), ppCart = document.getElementById('pp-cart'), ppBadge = document.getElementById('pp-badge');
+  ppAdd.addEventListener('click', function () {
+    if (!pack) return;
+    var mt = pack.mix ? mixText() : '';
+    if (pack.mix && !mt) { toast('Escolha os 4 sabores da Mistura (ou «Escolha da casa») antes de juntar.'); mixBox.scrollIntoView({ block: 'center', behavior: 'smooth' }); shake(mixBox); return; }
+    var id = pack.key + '|' + mt, line = null;
+    for (var i = 0; i < packs.length; i++) if (packs[i].id === id) line = packs[i];
+    if (!line && packs.length >= PMAX) { toast('Pode juntar até ' + PMAX + ' sabores diferentes por pedido.'); return; }
+    var added = pack.qty;
+    if (line) { var before = line.qty; line.qty = Math.min(PQMAX, line.qty + pack.qty); added = line.qty - before; }
+    else packs.push({ id: id, name: pack.name, size: pack.size, flavor: pack.flavor, price: pack.price, img: pack.img, mix: pack.mix, mixTxt: mt, qty: pack.qty });
+    if (!added) { toast('Já tem ' + PQMAX + ' pacotes deste sabor no pedido.'); return; }
+    renderPacks();
+    // micro-interação: botão confirma, contador salta, aviso explica que pode juntar mais
+    ppAdd.classList.remove('done'); void ppAdd.offsetWidth; ppAdd.classList.add('done');
+    ppAdd.querySelector('.pp-add-txt').textContent = '✓ Juntado';
+    clearTimeout(ppAdd.t); ppAdd.t = setTimeout(function () { ppAdd.classList.remove('done'); ppAdd.querySelector('.pp-add-txt').textContent = 'Juntar mais'; }, 1400);
+    ppBadge.classList.remove('bump'); void ppBadge.offsetWidth; ppBadge.classList.add('bump');
+    var tot = packs.reduce(function (s, x) { return s + x.qty; }, 0);
+    toast('✓ +' + added + ' ' + pack.flavor + ' no pedido (' + tot + (tot === 1 ? ' pacote' : ' pacotes') + '). Pode juntar mais sabores.');
+    pack.qty = 1; choosePack(pack);
+  });
+  function shake(n) { n.classList.remove('shake'); void n.offsetWidth; n.classList.add('shake'); }
 
   /* ---------- Formulário ---------- */
   var MAX = 3, MIN = 6;
   var itemsBox = document.getElementById('items'), addBtn = document.getElementById('add-item'),
     countEl = document.getElementById('items-count'), dateIn = document.getElementById('f-data'), nameIn = document.getElementById('f-nome'), telIn = document.getElementById('f-tel'),
-    alertBox = document.getElementById('f-alert'), tVal = document.getElementById('t-val'), packsSum = document.getElementById('packs-sum'),
+    alertBox = document.getElementById('f-alert'), tVal = document.getElementById('t-val'), plinesBox = document.getElementById('plines'), packsCount = document.getElementById('packs-count'),
     tSub = document.getElementById('t-sub'), wa = document.getElementById('wa'), toastEl = document.getElementById('toast');
   var items = []; // começa vazio: só entra o que o cliente escolher
   var uid = 0;
@@ -305,9 +329,36 @@
   nameIn.addEventListener('blur', function () { nameIn.value = clean(nameIn.value, 60, NAME_RE); update(); });
   telIn.addEventListener('blur', function () { var d = cleanPhone(telIn.value); telIn.value = phoneOk(d) ? fmtPhone(d) : telIn.value.replace(/[^\d +]/g, '').slice(0, 17); update(); });
 
+  function renderPacks() {
+    plinesBox.innerHTML = '';
+    if (!packs.length) plinesBox.appendChild(el('<p class="items-empty">Ainda não juntou pacotes não personalizados. Pode juntar vários, de sabores diferentes.</p>'));
+    packs.forEach(function (pk, i) {
+      var row = el('<div class="pline"><img alt="" src="' + (pk.img || 'img/logo.png') + '"><div class="pl-info"><b></b><span class="pl-det"></span><span class="pl-sub"></span></div>' +
+        '<div class="stepper" aria-label="Quantidade de pacotes"><button type="button" class="pl-m" aria-label="Menos um pacote">−</button><output aria-live="polite"></output><button type="button" class="pl-p" aria-label="Mais um pacote">+</button></div>' +
+        '<button type="button" class="item-del" aria-label="Remover pacote"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>');
+      row.querySelector('b').textContent = pk.name + ' · ' + (pk.mix ? 'Mistura' : pk.flavor);
+      row.querySelector('.pl-det').textContent = pk.mix ? 'Sabores: ' + pk.mixTxt : pk.size;
+      function sync() { row.querySelector('output').textContent = pk.qty; row.querySelector('.pl-sub').textContent = pk.qty + ' × ' + fmt(pk.price) + ' Kz = ' + fmt(pk.qty * pk.price) + ' Kz'; }
+      sync();
+      row.querySelector('.pl-m').addEventListener('click', function () { if (pk.qty > 1) { pk.qty--; sync(); renderCounts(); update(); } });
+      row.querySelector('.pl-p').addEventListener('click', function () { if (pk.qty < PQMAX) { pk.qty++; sync(); renderCounts(); update(); } });
+      row.querySelector('.item-del').addEventListener('click', function () { packs.splice(i, 1); renderPacks(); document.getElementById('add-pack').focus(); });
+      plinesBox.appendChild(row);
+    });
+    renderCounts(); update();
+  }
+  function renderCounts() {
+    var n = packs.reduce(function (s, x) { return s + x.qty; }, 0);
+    packsCount.textContent = n + (n === 1 ? ' pacote' : ' pacotes');
+    ppBadge.textContent = n; ppCart.hidden = !n;
+    var per = {}; packs.forEach(function (x) { var k = x.id.split('|')[0]; per[k] = (per[k] || 0) + x.qty; });
+    radios.forEach(function (r) { var b = r.closest('.flv').querySelector('.flv-in'); var q = per[r.value] || 0; b.hidden = !q; b.textContent = q ? q + ' no pedido' : ''; });
+  }
+  document.getElementById('add-pack').addEventListener('click', function () {
+    setTimeout(function () { shake(packsBox); }, 450);
+  });
   function problem() {
-    if (!items.length && !pack) return 'Escolha pelo menos um modelo personalizado ou um pacote simples.';
-    if (pack && pack.mix && !mixText()) return 'Escolha os 4 sabores da Mistura (ou «Escolha da casa»).';
+    if (!items.length && !packs.length) return 'Escolha pelo menos um modelo personalizado ou um pacote não personalizado.';
     if (items.some(function (it) { return clampInt(it.qty, 0, 500) < MIN; })) return 'Cada modelo personalizado precisa de pelo menos 6 unidades (máximo 500).';
     if (clean(nameIn.value, 60, NAME_RE).length < 2) return 'Escreva o seu nome para identificarmos o pedido.';
     if (!phoneOk(cleanPhone(telIn.value))) return 'Escreva um número de telefone angolano válido (9 dígitos, começa por 9).';
@@ -328,22 +379,16 @@
         (it.diff ? '\n   Nomes diferentes: ' + (namesOf(it.names).join(', ') || '(lista a enviar)') + (fee ? '\n   Taxa nomes diferentes: ' + extra + ' × 200 Kz = ' + fmt(fee) + ' Kz' : '') : '') +
         '\n   Subtotal: ' + fmt(sub) + ' Kz');
     });
-    var packLine = '';
-    if (pack) {
-      var ps = pack.price * pack.qty; total += ps;
-      packLine = '• ' + pack.name + ' (' + pack.size + ') · ' + (pack.mix ? 'Mistura de 4 sabores: ' + (mixText() || '(por escolher)') : 'Sabor: ' + pack.flavor) + ' × ' + pack.qty + ' = ' + fmt(ps) + ' Kz';
-      packsSum.innerHTML = '';
-      var head = el('<div class="ps-head"><b>Pacote simples</b><a href="#pacotes">Alterar</a></div>');
-      var line = document.createElement('div'); line.className = 'ps-line';
-      line.textContent = pack.name + ' · ' + (pack.mix ? 'Mistura (' + (mixText() || '4 sabores por escolher') + ')' : pack.flavor) + ' × ' + pack.qty + ' = ' + fmt(ps) + ' Kz';
-      packsSum.appendChild(head); packsSum.appendChild(line);
-    } else {
-      packsSum.innerHTML = '<div class="ps-empty">Quer juntar um pacote simples? <a href="#pacotes">Ver pacotes</a></div>';
-    }
+    var packLines = [];
+    packs.forEach(function (pk) {
+      var ps = pk.price * pk.qty; total += ps;
+      packLines.push('• ' + pk.name + ' (' + pk.size + ') · ' + (pk.mix ? 'Mistura de 4 sabores: ' + pk.mixTxt : 'Sabor: ' + pk.flavor) + ' × ' + pk.qty + ' = ' + fmt(ps) + ' Kz');
+    });
     tVal.textContent = fmt(total);
     var parts = [];
     if (items.length) parts.push(items.length + (items.length === 1 ? ' modelo personalizado' : ' modelos personalizados'));
-    if (pack) parts.push(pack.qty + (pack.qty === 1 ? ' pacote simples' : ' pacotes simples'));
+    var npk = packs.reduce(function (s, x) { return s + x.qty; }, 0);
+    if (npk) parts.push(npk + (npk === 1 ? ' pacote não personalizado' : ' pacotes não personalizados'));
     tSub.textContent = parts.join(' + ');
     var pr = problem(); alertBox.textContent = pr; alertBox.hidden = !pr || !update.shown;
     var dt = /^\d{4}-\d{2}-\d{2}$/.test(dateIn.value) ? dateIn.value.split('-').reverse().join('/') : '(a combinar)';
@@ -352,7 +397,7 @@
       '\n\nNome: ' + (nm || '(por indicar)') +
       '\nTelefone: ' + (phoneOk(tel) ? fmtPhone(tel) : '(por indicar)') +
       (lines.length ? '\n\nBISCOITOS PERSONALIZADOS\n' + lines.join('\n\n') : '') +
-      (packLine ? '\n\nPACOTE SIMPLES\n' + packLine : '') +
+      (packLines.length ? '\n\nPACOTES NÃO PERSONALIZADOS\n' + packLines.join('\n') : '') +
       '\n\nLevantamento: Zango 1, Icolo e Bengo' +
       '\nData de levantamento: ' + dt + '\nValor estimado: ' + fmt(total) + ' Kz' +
       (notas ? '\n\nNotas: ' + notas : '');
@@ -384,5 +429,6 @@
     io.observe(document.getElementById('topo'));
     io.observe(document.getElementById('pedido'));
   }
+  renderPacks();
   render();
 })();

@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 <div class="lp">
@@ -112,7 +112,7 @@
   <div class="wrap">
     <p class="eyebrow">Menu 2 · Biscoitos não personalizados</p>
     <h2 class="dirt">Pacotes simples</h2>
-    <p class="lead">Pacotes prontos, sem personalização. Escolha <strong>um pacote</strong>: um sabor do Dopamina Simples ou a Mistura de 4 sabores do Dopamina Máxi. Segue junto no pedido.</p>
+    <p class="lead">Pacotes prontos, sem personalização. Escolha um sabor, indique quantos pacotes quer e toque em <strong>«Juntar ao pedido»</strong>. Pode juntar <strong>vários pacotes, de sabores diferentes</strong>, incluindo Misturas.</p>
     <div class="packs" id="packs" role="radiogroup" aria-label="Sabor do pacote"></div>
     <div class="mix" id="mix" hidden>
       <h3>Mistura de sabores · 16 bolachas · 2.000 Kz</h3>
@@ -130,8 +130,9 @@
       <img id="pp-img" alt="" src="img/logo.png">
       <div class="pp-info"><span class="pp-lbl">Pacote escolhido</span><b id="pp-name"></b><span id="pp-price"></span></div>
       <div class="stepper" aria-label="Quantidade de pacotes"><button type="button" id="pp-minus" aria-label="Menos um pacote">−</button><output id="pp-qty" aria-live="polite">1</output><button type="button" id="pp-plus" aria-label="Mais um pacote">+</button></div>
-      <button type="button" class="pp-del" id="pp-del">Remover</button>
-      <a class="btn btn-dark pp-go" href="#pedido">Ir para o pedido</a>
+      <button type="button" class="btn btn-yellow pp-add" id="pp-add"><span class="pp-add-txt">Juntar ao pedido</span></button>
+      <a class="pp-cart" id="pp-cart" href="#pedido" hidden>Ver pedido <span class="pp-badge" id="pp-badge">0</span></a>
+      <button type="button" class="pp-x" id="pp-x" aria-label="Cancelar escolha">×</button>
     </div>
   </div>
 </section>
@@ -189,7 +190,9 @@
       <div class="items-head"><span class="items-title">Biscoitos personalizados</span><span class="items-count" id="items-count">0 de 3</span></div>
       <div class="items" id="items"></div>
       <button type="button" class="add-item" id="add-item">+ Adicionar modelo personalizado</button>
-      <div class="packs-sum" id="packs-sum"></div>
+      <div class="items-head"><span class="items-title">Biscoitos não personalizados</span><span class="items-count" id="packs-count">0 pacotes</span></div>
+      <div class="plines" id="plines"></div>
+      <a class="add-item add-pack" id="add-pack" href="#pacotes">+ Adicionar pacote não personalizado</a>
       <div class="field"><label for="f-data">Data do levantamento</label><input id="f-data" type="date"></div>
       <div class="field"><label for="f-notas">Notas <span class="opt">(opcional)</span></label><textarea id="f-notas" rows="3" maxlength="300" autocomplete="off" spellcheck="true" placeholder="Ex.: tema da festa, hora preferida para levantar, alergias"></textarea><span class="notes-count" id="notas-count">0 / 300</span></div>
       <p class="alert" id="f-alert" role="alert" hidden></p>
@@ -197,7 +200,7 @@
         <div><div class="t-lbl">Valor estimado</div><div class="t-val"><span id="t-val">0</span> Kz</div><div class="t-sub" id="t-sub"></div></div>
         <a class="btn btn-dark btn-lg" id="wa" href="https://wa.me/244935988330" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Enviar pelo WhatsApp</a>
       </div>
-      <p class="fine">Pode juntar até 3 modelos personalizados (mínimo de 6 unidades cada) e um pacote simples no mesmo pedido. Levantamento no Zango 1, Icolo e Bengo. O valor é indicativo: a Biscoitos Dopamina confirma o preço final e a disponibilidade da data.</p>
+      <p class="fine">Pode juntar até 3 modelos personalizados (mínimo de 6 unidades cada) e vários pacotes simples no mesmo pedido. Levantamento no Zango 1, Icolo e Bengo. O valor é indicativo: a Biscoitos Dopamina confirma o preço final e a disponibilidade da data.</p>
     </form>
     <datalist id="cores"><option value="Como na foto"><option value="Branco"><option value="Rosa"><option value="Azul"><option value="Azul-bebé"><option value="Lilás"><option value="Vermelho"><option value="Verde"><option value="Amarelo"><option value="Laranja"><option value="Dourado"><option value="Prateado"><option value="Preto"></datalist>
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
@@ -230,6 +233,6 @@
   </div>
 </div>
 
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>
