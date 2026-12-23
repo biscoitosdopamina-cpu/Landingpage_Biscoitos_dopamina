@@ -502,3 +502,7 @@ input[type=date]::-webkit-datetime-edit{padding:0}
 .legal a{font-weight:700}
 .back-link{display:inline-block;margin-bottom:8px;font-weight:800;text-decoration:none}
 @media (max-width:760px){.legal{padding:36px 20px 64px;font-size:15px}.legal h1{font-size:30px}.legal table{font-size:14px}.legal th,.legal td{padding:8px}}
+
+/* ---------- Direitos reservados ---------- */
+.copy{margin-top:28px;padding-top:18px;border-top:1px solid #4A3415;font-size:13px;color:#BFA982}
+@media (max-width:760px){.copy{margin-top:22px}}
